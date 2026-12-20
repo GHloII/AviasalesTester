@@ -1,0 +1,1032 @@
+[
+  {
+    "Name": "01 · Москва → Петербург, RUB",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "currency": "rub",
+      "limit": "10"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 10
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "02 · Валюта USD",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "currency": "usd"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachExists",
+        "Path": "data.*.departure_at",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"usd\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachNonEmptyString",
+        "Path": "data.*.departure_at",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "03 · Обратный маршрут, EUR",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "LED",
+      "destination": "MOW",
+      "currency": "eur"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"eur\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "04 · Прямые рейсы",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "direct": "true"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.transfers",
+        "Expected": "0",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "05 · Следующий месяц",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "departure_at": "{nextMonth}"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachExists",
+        "Path": "data.*.departure_at",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachNonEmptyString",
+        "Path": "data.*.departure_at",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "06 · Конкретный день, в одну сторону",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "departure_at": "{nextDate}",
+      "one_way": "true"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachExists",
+        "Path": "data.*.link",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachNonEmptyString",
+        "Path": "data.*.departure_at",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachNonEmptyString",
+        "Path": "data.*.link",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "07 · Пагинация",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "page": "2",
+      "limit": "5",
+      "sorting": "price"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 5
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachAscending",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "08 · Популярные направления",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "unique": "true",
+      "sorting": "route",
+      "market": "ru"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachExists",
+        "Path": "data.*.destination",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 30
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachUnique",
+        "Path": "data.*.destination",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "09 · Группировка по дате",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "grouped_prices",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "group_by": "departure_at",
+      "departure_at": "{nextMonth}",
+      "currency": "usd"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Object",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"usd\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "10 · Группировка по месяцам",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "grouped_prices",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "group_by": "month",
+      "direct": "true"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Object",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.transfers",
+        "Expected": "0",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "currency",
+        "Expected": "\"rub\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.price",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "11 · Цены за месяц, эконом",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "get_latest_prices",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "period_type": "month",
+      "beginning_of_period": "{nextDate}",
+      "trip_class": "0",
+      "currency": "rub"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.value",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.trip_class",
+        "Expected": "0",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "12 · Цены за день, туда-обратно",
+    "Description": "Проверка документированного контракта. Пустой кеш допустим.",
+    "Endpoint": "get_latest_prices",
+    "Parameters": {
+      "origin": "LED",
+      "destination": "MOW",
+      "period_type": "day",
+      "beginning_of_period": "{nextDate}",
+      "one_way": "false",
+      "group_by": "dates"
+    },
+    "Negative": false,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "200",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "true",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Exists",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "ArrayCount",
+        "Path": "data",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachExists",
+        "Path": "data.*.return_date",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.origin",
+        "Expected": "\"LED\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachEquals",
+        "Path": "data.*.destination",
+        "Expected": "\"MOW\"",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachNonEmptyString",
+        "Path": "data.*.return_date",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      },
+      {
+        "Type": "EachRange",
+        "Path": "data.*.value",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "13 · Нет направления",
+    "Description": "Проверка отклонения некорректного запроса. HTTP 400 подтверждён запросом к реальному API.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {},
+    "Negative": true,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "400",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "false",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "NonEmptyString",
+        "Path": "error",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "14 · Некорректный IATA",
+    "Description": "Проверка отклонения некорректного запроса. HTTP 400 подтверждён запросом к реальному API.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOSCOW",
+      "destination": "LED"
+    },
+    "Negative": true,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "400",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "false",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "NonEmptyString",
+        "Path": "error",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  },
+  {
+    "Name": "15 · Некорректная дата",
+    "Description": "Проверка отклонения некорректного запроса. HTTP 400 подтверждён запросом к реальному API.",
+    "Endpoint": "prices_for_dates",
+    "Parameters": {
+      "origin": "MOW",
+      "destination": "LED",
+      "departure_at": "not-a-date"
+    },
+    "Negative": true,
+    "Authentication": "Key",
+    "Checks": [
+      {
+        "Type": "Status",
+        "Path": "",
+        "Expected": "400",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "Equals",
+        "Path": "success",
+        "Expected": "false",
+        "Min": 0,
+        "Max": 1000000000000
+      },
+      {
+        "Type": "NonEmptyString",
+        "Path": "error",
+        "Expected": "",
+        "Min": 0,
+        "Max": 1000000000000.0
+      }
+    ]
+  }
+]

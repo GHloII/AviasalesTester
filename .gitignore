@@ -1,0 +1,11 @@
+.dotnet/
+bin/
+obj/
+.vs/
+dotnet-install.ps1
+*.user
+artifacts/
+sdk.zip
+sdk-fast.zip
+Compatibility.csproj
+Smoke/
