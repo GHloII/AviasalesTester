@@ -86,6 +86,42 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() != true) return;
         try { await TestStorage.SaveAsync(dialog.FileName, tests); filePath = dialog.FileName; Refresh(Selected); } catch (Exception ex) { ShowError(ex); }
     }
+    // Сохраняет сводку и подробные результаты тестов в текстовый файл.
+    private async void ExportResults_Click(object sender, RoutedEventArgs e)
+    {
+        if (!CanEdit()) { MessageBox.Show(this, "Дождитесь окончания тестов или остановите выполнение."); return; }
+        if (!tests.Any(t => t.Result != null)) { MessageBox.Show(this, "Сначала запустите хотя бы один тест."); return; }
+        var dialog = new SaveFileDialog { Filter = "Текстовый отчёт|*.txt", DefaultExt = ".txt", AddExtension = true, FileName = $"AviasalesResults_{DateTime.Now:yyyyMMdd_HHmmss}.txt" };
+        if (dialog.ShowDialog() != true) return;
+        try
+        {
+            var report = new System.Text.StringBuilder();
+            report.AppendLine("Результаты тестирования Aviasales API");
+            report.AppendLine($"Дата сохранения: {DateTime.Now:dd.MM.yyyy HH:mm:ss}");
+            report.AppendLine($"Всего: {tests.Count}; Passed: {tests.Count(t => t.Result?.Passed == true)}; Failed: {tests.Count(t => t.Result?.Passed == false)}; без результата: {tests.Count(t => t.Result == null)}");
+            foreach (var test in tests)
+            {
+                report.AppendLine(new string('=', 70));
+                report.AppendLine(test.Name);
+                report.AppendLine(test.Description);
+                report.AppendLine($"Тип: {(test.Negative ? "Негативный" : "Позитивный")}; метод: {test.Endpoint}");
+                var result = test.Result;
+                if (result == null) { report.AppendLine("Результат отсутствует."); continue; }
+                report.AppendLine(result.Summary);
+                report.AppendLine("Проверки:");
+                foreach (var detail in result.Details) report.AppendLine(detail);
+                report.AppendLine("HTTP-запрос:");
+                report.AppendLine(result.Request);
+                report.AppendLine("Ответ:");
+                report.AppendLine(result.Response);
+            }
+            string content = report.ToString();
+            if (!string.IsNullOrEmpty(key)) content = content.Replace(key, "[скрыт]");
+            await File.WriteAllTextAsync(dialog.FileName, content, new System.Text.UTF8Encoding(true));
+            MessageBox.Show(this, "Результаты сохранены в файл.", "Экспорт результатов");
+        }
+        catch (Exception ex) { ShowError(ex); }
+    }
     // Открывает настройки API-ключа.
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
