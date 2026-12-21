@@ -12,6 +12,7 @@ public partial class MainWindow : Window
     private string key = "";
     private string filePath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "AviasalesTester", "TestCases.json");
     private CancellationTokenSource? cancellation;
+    // Создаёт главное окно и загружает тесты при открытии.
     public MainWindow()
     {
         InitializeComponent();
@@ -28,13 +29,16 @@ public partial class MainWindow : Window
         Closed += (_, _) => { cancellation?.Cancel(); api.Dispose(); key = ""; };
     }
     private TestCase? Selected => TestList.SelectedItem as TestCase;
+    // Проверяет, можно ли изменять тесты во время выполнения.
     private bool CanEdit() => cancellation == null;
+    // Обновляет список тестов и сводку результатов.
     private void Refresh(TestCase? selected = null)
     {
         TestList.ItemsSource = null; TestList.ItemsSource = tests;
         TestList.SelectedItem = selected ?? tests.FirstOrDefault();
         Summary.Text = $"Всего: {tests.Count}   •   Passed: {tests.Count(t => t.Result?.Passed == true)}   •   Failed: {tests.Count(t => t.Result?.Passed == false)}   •   Не запускались: {tests.Count(t => t.Result == null)}\nФайл: {filePath}";
     }
+    // Показывает данные и результаты выбранного теста.
     private void Selection_Changed(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
     {
         var t = Selected;
@@ -43,6 +47,7 @@ public partial class MainWindow : Window
         Comparison.Text = t?.Result == null ? "Тест ещё не запускался. Ожидаемые проверки доступны на соседней вкладке." : t.Result.Summary + "\n\n" + string.Join("\n\n", t.Result.Details);
         RequestView.Text = t?.Result?.Request ?? ""; ResponseView.Text = t?.Result?.Response ?? "";
     }
+    // Открывает редактор и сохраняет новый или изменённый тест.
     private async Task EditAsync(bool create)
     {
         if (!CanEdit() || (!create && Selected == null)) return;
@@ -53,14 +58,18 @@ public partial class MainWindow : Window
         if (create) updated.Add(editor.Value!); else updated[updated.IndexOf(original!)] = editor.Value!;
         await TestStorage.SaveAsync(filePath, updated); tests = updated; Refresh(editor.Value);
     }
+    // Открывает создание теста.
     private async void New_Click(object sender, RoutedEventArgs e) { try { await EditAsync(true); } catch (Exception ex) { ShowError(ex); } }
+    // Открывает редактирование выбранного теста.
     private async void Edit_Click(object sender, RoutedEventArgs e) { try { await EditAsync(false); } catch (Exception ex) { ShowError(ex); } }
+    // После подтверждения удаляет выбранный тест.
     private async void Delete_Click(object sender, RoutedEventArgs e)
     {
         if (!CanEdit() || Selected == null) return;
         if (MessageBox.Show(this, "Удалить выбранный тест?", "Удаление", MessageBoxButton.YesNo) != MessageBoxResult.Yes) return;
         try { var updated = tests.Where(t => t != Selected).ToList(); await TestStorage.SaveAsync(filePath, updated); tests = updated; Refresh(); } catch (Exception ex) { ShowError(ex); }
     }
+    // Открывает выбранный JSON-файл с тестами.
     private async void Open_Click(object sender, RoutedEventArgs e)
     {
         if (!CanEdit()) return;
@@ -68,6 +77,7 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() != true) return;
         try { var loaded = await TestStorage.LoadAsync(dialog.FileName); tests = loaded; filePath = dialog.FileName; Refresh(); } catch (Exception ex) { ShowError(ex); }
     }
+    // Сохраняет тесты в выбранный файл.
     private async void SaveAs_Click(object sender, RoutedEventArgs e)
     {
         if (!CanEdit()) return;
@@ -75,6 +85,7 @@ public partial class MainWindow : Window
         if (dialog.ShowDialog() != true) return;
         try { await TestStorage.SaveAsync(dialog.FileName, tests); filePath = dialog.FileName; Refresh(Selected); } catch (Exception ex) { ShowError(ex); }
     }
+    // Открывает настройки API-ключа.
     private void Settings_Click(object sender, RoutedEventArgs e)
     {
         if (!CanEdit()) return;
@@ -84,6 +95,7 @@ public partial class MainWindow : Window
         var password = new System.Windows.Controls.PasswordBox { Password = key, Margin = new Thickness(0, 15, 0, 15), Padding = new Thickness(8) }; panel.Children.Add(password);
         var button = new System.Windows.Controls.Button { Content = "Применить" }; button.Click += (_, _) => { key = password.Password.Trim(); window.Close(); }; panel.Children.Add(button); window.Content = panel; window.ShowDialog();
     }
+    // Запускает выбранный тест или серию тестов.
     private async Task RunAsync(bool all)
     {
         if (cancellation != null) return;
@@ -107,8 +119,12 @@ public partial class MainWindow : Window
         catch (Exception ex) { ShowError(ex); }
         finally { cancellation.Dispose(); cancellation = null; CancelButton.IsEnabled = false; }
     }
+    // Запускает выбранный тест.
     private async void Run_Click(object sender, RoutedEventArgs e) => await RunAsync(false);
+    // Запускает все тесты.
     private async void RunAll_Click(object sender, RoutedEventArgs e) => await RunAsync(true);
+    // Отменяет выполнение тестов.
     private void Cancel_Click(object sender, RoutedEventArgs e) => cancellation?.Cancel();
+    // Показывает сообщение об ошибке.
     private void ShowError(Exception ex) => MessageBox.Show(this, ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
 }

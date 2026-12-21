@@ -5,6 +5,7 @@ using AviasalesTester.Models;
 namespace AviasalesTester.Services;
 public sealed class TestRunner(ApiClient api)
 {
+    // Запускает тест API и собирает результаты проверок.
     public async Task<TestResult> RunAsync(TestCase test, string key, CancellationToken cancellation)
     {
         var result = new TestResult { Request = "GET " + ApiClient.BuildUrl(test) + "\nAccept: application/json\nAccept-Encoding: gzip, deflate\nX-Access-Token: " + (test.Authentication == "None" ? "(не отправлен)" : "[скрыт]") };

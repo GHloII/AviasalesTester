@@ -7,6 +7,7 @@ namespace AviasalesTester;
 public sealed class EditorWindow : Window
 {
     public TestCase? Value { get; private set; }
+    // Создаёт окно редактирования и проверки JSON теста.
     public EditorWindow(TestCase test)
     {
         Title = "Редактор тест-кейса"; Width = 850; Height = 740; WindowStartupLocation = WindowStartupLocation.CenterOwner;

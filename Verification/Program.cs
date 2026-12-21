@@ -3,8 +3,10 @@ using AviasalesTester.Models;
 using AviasalesTester.Services;
 
 int count = 0;
+// Проверяет условие и учитывает успешную проверку.
 void Assert(bool condition, string name) { if (!condition) throw new Exception(name); count++; Console.WriteLine("OK " + name); }
 using var doc = JsonDocument.Parse("""{"success":true,"data":[{"price":10,"transfers":0},{"price":20,"transfers":0}],"empty":[],"bad":[{"price":5},{}]}""");
+// Выполняет проверку на примере JSON-ответа.
 bool Eval(Check c) => CheckEngine.Evaluate(c, 200, doc.RootElement).Passed;
 Assert(Eval(new() { Type="Status", Expected="200" }), "HTTP 200");
 Assert(!Eval(new() { Type="Status", Expected="404" }), "Неверный статус");
@@ -28,6 +30,7 @@ try { TestStorage.Validate(new() { Parameters = new() { ["token"]="secret" }, Ch
 Assert(rejected, "Запрет токена в JSON");
 Assert(!ApiClient.BuildUrl(tests[4]).Contains("{nextMonth}"), "Подстановка даты");
 Assert(!JsonSerializer.Serialize(tests).Contains("Milliseconds"), "Результаты не сохраняются");
+// Проверяет пример ответа по правилам указанного теста.
 bool CasePasses(int id, string body)
 {
     using var answer = JsonDocument.Parse(body);

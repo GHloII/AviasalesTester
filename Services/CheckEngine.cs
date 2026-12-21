@@ -4,6 +4,7 @@ namespace AviasalesTester.Services;
 public static class CheckEngine
 {
     public static readonly string[] Types = ["Status", "StatusRange", "Exists", "Equals", "Range", "ArrayCount", "EachExists", "EachEquals", "EachRange", "Object", "NonEmptyString", "EachNonEmptyString", "EachUnique", "EachAscending"];
+    // Находит элементы JSON по пути, поддерживая символ *.
     public static List<JsonElement> Select(JsonElement node, string path)
     {
         var nodes = new List<JsonElement> { node };
@@ -24,13 +25,17 @@ public static class CheckEngine
         }
         return nodes;
     }
+    // Сравнивает JSON-значение с ожидаемым.
     private static bool Equal(JsonElement value, string expected)
     {
         using var doc = JsonDocument.Parse(expected);
         return JsonElement.DeepEquals(value, doc.RootElement);
     }
+    // Проверяет, входит ли число в заданный диапазон.
     private static bool InRange(JsonElement value, Check c) => value.ValueKind == JsonValueKind.Number && value.TryGetDouble(out double n) && n >= c.Min && n <= c.Max;
+    // Проверяет, что значение является непустой строкой.
     private static bool NonEmptyString(JsonElement value) => value.ValueKind == JsonValueKind.String && !string.IsNullOrWhiteSpace(value.GetString());
+    // Выполняет проверку статуса или содержимого ответа.
     public static (bool Passed, string Actual) Evaluate(Check c, int status, JsonElement? root)
     {
         if (c.Type == "Status") return (status.ToString() == c.Expected, status.ToString());
