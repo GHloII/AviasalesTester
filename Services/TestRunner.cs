@@ -3,6 +3,7 @@ using System.Net.Http;
 using System.Text.Json;
 using AviasalesTester.Models;
 namespace AviasalesTester.Services;
+// Выполняет тест API и собирает результаты проверок.
 public sealed class TestRunner(ApiClient api)
 {
     // Запускает тест API и собирает результаты проверок.

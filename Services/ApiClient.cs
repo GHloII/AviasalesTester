@@ -2,6 +2,7 @@ using System.Net;
 using System.Net.Http;
 using AviasalesTester.Models;
 namespace AviasalesTester.Services;
+// Формирует и отправляет HTTP-запросы к API Aviasales.
 public sealed class ApiClient : IDisposable
 {
     public static readonly string[] Endpoints = ["prices_for_dates", "grouped_prices", "get_latest_prices"];

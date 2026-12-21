@@ -1,6 +1,7 @@
 using System.Text.Json;
 using AviasalesTester.Models;
 namespace AviasalesTester.Services;
+// Проверяет HTTP-статус и содержимое JSON-ответа по заданным правилам.
 public static class CheckEngine
 {
     public static readonly string[] Types = ["Status", "StatusRange", "Exists", "Equals", "Range", "ArrayCount", "EachExists", "EachEquals", "EachRange", "Object", "NonEmptyString", "EachNonEmptyString", "EachUnique", "EachAscending"];

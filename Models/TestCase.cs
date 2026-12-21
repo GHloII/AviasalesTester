@@ -1,5 +1,6 @@
 using System.Text.Json.Serialization;
 namespace AviasalesTester.Models;
+// Хранит параметры запроса, проверки и результат одного теста.
 public class TestCase
 {
     public string Name { get; set; } = "Новый тест";
@@ -11,6 +12,7 @@ public class TestCase
     public List<Check> Checks { get; set; } = new();
     [JsonIgnore] public TestResult? Result { get; set; }
 }
+// Описывает правило проверки ответа и ожидаемые значения.
 public class Check
 {
     public string Type { get; set; } = "Exists";
@@ -19,6 +21,7 @@ public class Check
     public double Min { get; set; }
     public double Max { get; set; } = double.MaxValue;
 }
+// Хранит ответ API, время выполнения и итоги проверок теста.
 public class TestResult
 {
     public string Request { get; set; } = "";

@@ -5,6 +5,7 @@ using Microsoft.Win32;
 using AviasalesTester.Models;
 using AviasalesTester.Services;
 namespace AviasalesTester;
+// Управляет главным окном, списком тестов и их запуском.
 public partial class MainWindow : Window
 {
     private List<TestCase> tests = new();

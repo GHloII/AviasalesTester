@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using AviasalesTester.Models;
 using AviasalesTester.Services;
 namespace AviasalesTester;
+// Позволяет редактировать и проверять тест в формате JSON.
 public sealed class EditorWindow : Window
 {
     public TestCase? Value { get; private set; }

@@ -2,6 +2,7 @@ using System.IO;
 using System.Text.Json;
 using AviasalesTester.Models;
 namespace AviasalesTester.Services;
+// Загружает, проверяет и сохраняет тесты в формате JSON.
 public static class TestStorage
 {
     public static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true, PropertyNameCaseInsensitive = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.Create(System.Text.Unicode.UnicodeRanges.BasicLatin, System.Text.Unicode.UnicodeRanges.Cyrillic) };
